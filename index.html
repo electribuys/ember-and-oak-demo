@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember & Oak | American Kitchen & Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ember: #C8522A;
+      --ember-dark: #A03E1E;
+      --oak: #8B6914;
+      --cream: #F5EDD8;
+      --dark: #1A1209;
+      --dark2: #231810;
+      --text: #2C1A0E;
+      --muted: #7A6050;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--cream); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(26, 18, 9, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 82, 42, 0.2);
+    }
+    .nav-logo { font-family: 'Merriweather', serif; font-size: 1.5rem; color: var(--cream); letter-spacing: 0.05em; }
+    .nav-logo span { color: var(--ember); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(245,237,216,0.7); font-size: 0.85rem; text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--ember); }
+    .nav-reserve {
+      background: var(--ember); color: white;
+      padding: 10px 24px; border-radius: 2px;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.3s;
+    }
+    .nav-reserve:hover { background: var(--ember-dark); }
+
+    /* HERO */
+    .hero {
+      height: 100vh; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(to bottom, rgba(26,18,9,0.5) 0%, rgba(26,18,9,0.7) 60%, rgba(26,18,9,0.95) 100%),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80') center/cover;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--ember); margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 700; line-height: 1.0;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: italic; color: var(--ember); }
+    .hero-sub {
+      font-size: 1rem; color: rgba(245,237,216,0.65);
+      letter-spacing: 0.08em; margin-bottom: 48px;
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--ember); color: white;
+      padding: 15px 36px; border-radius: 2px;
+      font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.3s;
+    }
+    .btn-primary:hover { background: var(--ember-dark); }
+    .btn-outline {
+      border: 1px solid rgba(245,237,216,0.4); color: var(--cream);
+      padding: 15px 36px; border-radius: 2px;
+      font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--ember); color: var(--ember); }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      color: rgba(245,237,216,0.4); font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .hero-scroll::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(245,237,216,0.3), transparent);
+    }
+
+    /* INFO BAR */
+    .info-bar {
+      background: var(--dark2); border-top: 1px solid rgba(200,82,42,0.2);
+      padding: 28px 48px;
+      display: flex; justify-content: center; gap: 80px; flex-wrap: wrap;
+    }
+    .info-item { text-align: center; }
+    .info-item .label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ember); margin-bottom: 6px; }
+    .info-item .value { font-family: 'Merriweather', serif; font-size: 1rem; color: var(--cream); }
+
+    /* SECTIONS */
+    section { padding: 100px 48px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ember); margin-bottom: 16px; }
+    .section-title { font-family: 'Merriweather', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--cream); margin-bottom: 20px; }
+    .section-subtitle { color: rgba(245,237,216,0.6); font-size: 1rem; line-height: 1.7; max-width: 520px; }
+
+    /* STORY */
+    .story { background: var(--dark2); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .story-img {
+      border-radius: 2px; overflow: hidden;
+      height: 500px;
+    }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+    .story-text p { color: rgba(245,237,216,0.65); line-height: 1.9; margin-bottom: 20px; font-size: 0.95rem; }
+    .story-text .signature { font-family: 'Merriweather', serif; font-style: italic; color: var(--ember); font-size: 1.4rem; margin-top: 32px; }
+
+    /* MENU PREVIEW */
+    .menu-preview { background: var(--dark); }
+    .menu-header { text-align: center; margin-bottom: 60px; }
+    .menu-header .section-subtitle { margin: 0 auto; }
+    .menu-tabs { display: flex; justify-content: center; gap: 0; margin-bottom: 48px; }
+    .menu-tab {
+      padding: 12px 32px; border: 1px solid rgba(200,82,42,0.3);
+      cursor: pointer; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(245,237,216,0.5); transition: all 0.3s; background: none;
+    }
+    .menu-tab:first-child { border-right: none; }
+    .menu-tab:last-child { border-left: none; }
+    .menu-tab.active { background: var(--ember); color: white; border-color: var(--ember); }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .menu-item {
+      padding: 28px 32px;
+      background: rgba(35,24,16,0.5);
+      border: 1px solid rgba(200,82,42,0.08);
+      transition: background 0.3s;
+    }
+    .menu-item:hover { background: rgba(200,82,42,0.08); }
+    .menu-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .menu-item-name { font-family: 'Merriweather', serif; font-size: 1.05rem; color: var(--cream); }
+    .menu-item-price { font-size: 0.85rem; color: var(--ember); font-weight: 500; }
+    .menu-item-desc { font-size: 0.8rem; color: rgba(245,237,216,0.45); line-height: 1.6; }
+
+    /* ATMOSPHERE */
+    .atmosphere { background: var(--dark2); padding: 0; }
+    .photo-row { display: grid; grid-template-columns: 2fr 1fr 1fr; height: 480px; }
+    .photo-cell { overflow: hidden; }
+    .photo-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+    .photo-cell:hover img { transform: scale(1.05); }
+
+    /* HOURS */
+    .hours-section { background: var(--dark); text-align: center; }
+    .hours-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 700px; margin: 48px auto 0; }
+    .hours-card {
+      padding: 32px 24px;
+      border: 1px solid rgba(200,82,42,0.2);
+      border-radius: 2px;
+    }
+    .hours-card .day { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ember); margin-bottom: 12px; }
+    .hours-card .time { font-family: 'Merriweather', serif; font-size: 1rem; color: var(--cream); }
+
+    /* RESERVATION */
+    .reservation { background: var(--ember); }
+    .reservation-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .reservation h2 { font-family: 'Merriweather', serif; font-size: 2.5rem; color: white; margin-bottom: 16px; }
+    .reservation p { color: rgba(255,255,255,0.75); line-height: 1.7; }
+    .res-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .res-form input, .res-form select {
+      padding: 14px 16px; background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 2px;
+      color: white; font-size: 0.875rem; font-family: 'Inter', sans-serif;
+    }
+    .res-form input::placeholder { color: rgba(255,255,255,0.5); }
+    .res-form select option { background: var(--dark); color: white; }
+    .res-form .full { grid-column: 1 / -1; }
+    .res-btn {
+      grid-column: 1 / -1; background: white; color: var(--ember);
+      padding: 16px; border: none; border-radius: 2px; cursor: pointer;
+      font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      font-family: 'Inter', sans-serif; font-weight: 600; transition: opacity 0.3s;
+    }
+    .res-btn:hover { opacity: 0.9; }
+
+    /* FOOTER */
+    footer {
+      background: #0E0A05; padding: 48px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;
+      border-top: 1px solid rgba(200,82,42,0.15);
+    }
+    .footer-logo { font-family: 'Merriweather', serif; font-size: 1.3rem; color: var(--cream); }
+    .footer-logo span { color: var(--ember); }
+    .footer-info { text-align: center; font-size: 0.8rem; color: rgba(245,237,216,0.35); line-height: 1.8; }
+    .footer-social { display: flex; gap: 16px; }
+    .footer-social a {
+      width: 36px; height: 36px; border: 1px solid rgba(200,82,42,0.3);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: rgba(245,237,216,0.5); font-size: 0.75rem; text-decoration: none; transition: all 0.3s;
+    }
+    .footer-social a:hover { border-color: var(--ember); color: var(--ember); }
+
+    /* DEMO BANNER */
+    .demo-banner {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(12,12,12,0.95); border-top: 1px solid rgba(0,212,255,0.3);
+      padding: 12px 24px; display: flex; align-items: center; justify-content: space-between;
+      font-family: 'Inter', sans-serif;
+    }
+    .demo-banner p { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    .demo-banner p span { color: #00D4FF; font-weight: 600; }
+    .demo-banner a {
+      background: #00D4FF; color: #000; padding: 8px 20px; border-radius: 4px;
+      font-size: 0.75rem; font-weight: 700; text-decoration: none; letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      section { padding: 70px 20px; }
+      .story-grid, .reservation-inner { grid-template-columns: 1fr; gap: 40px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .hours-grid { grid-template-columns: 1fr; max-width: 280px; }
+      .photo-row { grid-template-columns: 1fr; height: auto; }
+      .photo-cell { height: 220px; }
+      .photo-cell:not(:first-child) { display: none; }
+      .info-bar { padding: 20px; gap: 32px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DEMO BANNER -->
+  <div class="demo-banner">
+    <p>This is a <span>portfolio demo</span> built by NeonLabs Interactive. Need a site like this?</p>
+    <a href="https://neonlabshub.com/agency.html" target="_blank">Work With Us →</a>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Ember <span>&</span> Oak</div>
+    <ul class="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#atmosphere">Gallery</a></li>
+      <li><a href="#hours">Hours</a></li>
+    </ul>
+    <a href="#reservation" class="nav-reserve">Reserve a Table</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">Est. 2018 &nbsp;·&nbsp; Downtown Austin</div>
+      <h1>Fire-Kissed<br><em>American</em><br>Kitchen</h1>
+      <p class="hero-sub">Wood-fired meats · Craft cocktails · Seasonal sides</p>
+      <div class="hero-actions">
+        <a href="#reservation" class="btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn-outline">View Menu</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- INFO BAR -->
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="label">Dinner Service</div>
+      <div class="value">Tue to Sun · 5pm to 10pm</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Location</div>
+      <div class="value">412 Congress Ave, Austin TX</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Reservations</div>
+      <div class="value">(512) 555-0182</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Happy Hour</div>
+      <div class="value">Daily · 5pm to 6:30pm</div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-img">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Chef at work">
+        </div>
+        <div class="story-text">
+          <div class="section-eyebrow">Our Story</div>
+          <h2 class="section-title">Honest Food.<br>Good Company.</h2>
+          <p>Ember & Oak started with a single wood-fire pit and a stubborn belief that great ingredients don't need much help, just heat, time, and intention.</p>
+          <p>Chef Marcus Rivera grew up watching his father cook whole animals over open flame in San Antonio. That philosophy, nothing wasted, everything earned, shapes every dish we put on the table.</p>
+          <p>We source our beef from Broken Arrow Ranch, our produce from the Texas Hill Country, and our whiskey from distillers who take the same pride in their craft that we take in ours.</p>
+          <div class="signature">Marcus Rivera, Chef & Owner</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU PREVIEW -->
+  <section class="menu-preview" id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <div class="section-eyebrow">Menu</div>
+        <h2 class="section-title">Seasonal Selections</h2>
+        <p class="section-subtitle">Our menu changes with the harvest. What's below is what's best right now.</p>
+      </div>
+      <div class="menu-tabs">
+        <button class="menu-tab active">Starters</button>
+        <button class="menu-tab">Mains</button>
+        <button class="menu-tab">Sides</button>
+        <button class="menu-tab">Cocktails</button>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name">Wood-Fired Bone Marrow</div>
+            <div class="menu-item-price">$18</div>
+          </div>
+          <div class="menu-item-desc">Grilled sourdough, chimichurri, pickled shallots, sea salt</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name">Oak-Smoked Brisket Crostini</div>
+            <div class="menu-item-price">$16</div>
+          </div>
+          <div class="menu-item-desc">12-hour brisket, whipped ricotta, jalapeño honey, fresh thyme</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name">Crispy Duck Confit</div>
+            <div class="menu-item-price">$21</div>
+          </div>
+          <div class="menu-item-desc">Black-eyed pea succotash, peach gastrique, crispy capers</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name">Gulf Shrimp & Grits</div>
+            <div class="menu-item-price">$19</div>
+          </div>
+          <div class="menu-item-desc">Stone-ground grits, andouille cream, lemon oil, scallion</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name">Ember-Roasted Oysters</div>
+            <div class="menu-item-price">$22</div>
+          </div>
+          <div class="menu-item-desc">Half dozen · compound butter, smoked hot sauce, crackers</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name">Charred Caesar</div>
+            <div class="menu-item-price">$14</div>
+          </div>
+          <div class="menu-item-desc">Grilled romaine, house dressing, focaccia croutons, Parm</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATMOSPHERE -->
+  <section class="atmosphere" id="atmosphere">
+    <div class="photo-row">
+      <div class="photo-cell">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=80" alt="Restaurant interior">
+      </div>
+      <div class="photo-cell">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Food plating">
+      </div>
+      <div class="photo-cell">
+        <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80" alt="Craft cocktail">
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section class="hours-section" id="hours">
+    <div class="container">
+      <div class="section-eyebrow">Hours & Location</div>
+      <h2 class="section-title">Come Find Us</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">412 Congress Ave, Austin, TX 78701<br>Validated parking in the SoCo garage on 2nd St.</p>
+      <div class="hours-grid">
+        <div class="hours-card">
+          <div class="day">Mon</div>
+          <div class="time">Closed</div>
+        </div>
+        <div class="hours-card">
+          <div class="day">Tue to Thu</div>
+          <div class="time">5pm to 10pm</div>
+        </div>
+        <div class="hours-card">
+          <div class="day">Fri to Sat</div>
+          <div class="time">4pm to 11pm</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="reservation" id="reservation">
+    <div class="container">
+      <div class="reservation-inner">
+        <div>
+          <h2>Reserve Your Table</h2>
+          <p>We hold reservations for up to 15 minutes. For parties of 8 or more, call us directly at (512) 555-0182.</p>
+        </div>
+        <form class="res-form">
+          <input type="text" placeholder="First Name">
+          <input type="text" placeholder="Last Name">
+          <input type="date" placeholder="Date">
+          <select>
+            <option>Party Size</option>
+            <option>1 to 2 guests</option>
+            <option>3 to 4 guests</option>
+            <option>5 to 6 guests</option>
+            <option>7+ guests</option>
+          </select>
+          <select class="full">
+            <option>Preferred Time</option>
+            <option>5:00 PM</option>
+            <option>5:30 PM</option>
+            <option>6:00 PM</option>
+            <option>6:30 PM</option>
+            <option>7:00 PM</option>
+            <option>7:30 PM</option>
+            <option>8:00 PM</option>
+          </select>
+          <input type="email" class="full" placeholder="Email Address">
+          <button type="button" class="res-btn">Confirm Reservation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Ember <span>&</span> Oak</div>
+    <div class="footer-info">
+      412 Congress Ave · Austin, TX 78701<br>
+      (512) 555-0182 · hello@emberandoak.com<br>
+      © 2026 Ember & Oak LLC. All rights reserved.
+    </div>
+    <div class="footer-social">
+      <a href="#">IG</a>
+      <a href="#">FB</a>
+      <a href="#">YP</a>
+    </div>
+  </footer>
+
+  <script>
+    // Menu tab switching
+    document.querySelectorAll('.menu-tab').forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
